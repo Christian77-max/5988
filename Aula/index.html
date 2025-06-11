@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Tabuada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Tabuada</h1>
+
+        <label for="numeroInput">Digite um número:</label>
+        <!-- CORREÇÃO FEITA AQUI: id="numeroInput" -->
+        <input type="number" id="numeroInput" placeholder="Ex.: 7">
+        
+        <button id="gerarBotao">Gerar Tabuada</button>
+        
+        <div id="resultadoTabuada"></div>
+    </div>
+
+    <script>
+        // Código JavaScript diretamente aqui (você pode separar em script.js se quiser)
+
+        document.getElementById("gerarBotao").addEventListener("click", function () {
+            const numero = parseInt(document.getElementById("numeroInput").value);
+            const resultadoDiv = document.getElementById("resultadoTabuada");
+            resultadoDiv.innerHTML = ""; // Limpa antes de gerar
+
+            if (isNaN(numero)) {
+                resultadoDiv.innerHTML = "<p>Por favor, digite um número válido.</p>";
+                return;
+            }
+
+            const lista = document.createElement("ul");
+            for (let i = 1; i <= 10; i++) {
+                const item = document.createElement("li");
+                item.textContent = `${numero} x ${i} = ${numero * i}`;
+                lista.appendChild(item);
+            }
+
+            resultadoDiv.appendChild(lista);
+        });
+    </script>
+</body>
+</html>
+
